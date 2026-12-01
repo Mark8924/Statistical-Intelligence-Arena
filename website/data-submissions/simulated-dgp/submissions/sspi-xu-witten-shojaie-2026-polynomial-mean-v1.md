@@ -2,12 +2,14 @@
 
 ## Research question
 
+- **Primary domain.** `semi_supervised`
+- **Keywords.** Nonlinearity; Interactions; Polynomial response; Uniform covariates
 - **Question and intended use.** Estimate the marginal population mean $`\theta^* = \mathbb{E}[Y] = -233/150 \approx -1.553333`$ and construct a nominal 95% confidence interval from $`n_{\mathrm{L}} = 1,000`$ labeled and $`n_{\mathrm{U}} = 9,000`$ unlabeled observations ($`\gamma = 0.9`$) when the conditional outcome mean is a four-term higher-order interaction polynomial of two unit-interval uniform covariates. This design is proposed as an evaluation benchmark candidate for semiparametrically efficient semi-supervised and prediction-powered inference.
 - **Behavior under test.** Because the conditional mean $`g(X_1, X_2)`$ is strongly nonlinear and non-additive with large signal-to-noise ratio relative to the unit Gaussian residual variance, linear working-model imputation leaves substantial unexplained variance, while cross-fitted semi-supervised estimators can narrow intervals using the $9\times$ larger unlabeled covariate pool to the extent that their fitted nuisance regression approximates $`g(X_1, X_2)`$ accurately—a tradeoff directly measured by the benchmark.
 
 ## Study design and data source
 
-- **Motivation and references.** Xu, Witten and Shojaie (2026), *Semiparametrically efficient semi-supervised statistical inference*, *Biometrika* 113(4), asag050, [DOI](https://doi.org/10.1093/biomet/asag050), transcribed from the author manuscript [arXiv:2502.17741v2](https://arxiv.org/html/2502.17741v2), Section 8 (common covariates), Section 8.1 (Setting 2 at $\gamma = 0.9$, Figure 1 center), and Appendix F.1 (Table 1). The two independent unit-interval uniform covariates, four-term interaction polynomial coefficients $(-1.70, -6.94, -1.35, 2.28)$, standard normal noise, and sample sizes $`n_{\mathrm{L}} = 1000`$, $`n_{\mathrm{U}} = 9000`$ follow the read manuscript verbatim. Adaptations store missing responses as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R` and allocate proportionate sizes for non-source $n$.
+- **Motivation and references.** Xu, Witten and Shojaie (2026), [Semiparametrically efficient semi-supervised statistical inference](https://doi.org/10.1093/biomet/asag050), *Biometrika* 113(4), asag050, transcribed from the author manuscript [arXiv:2502.17741v2](https://arxiv.org/html/2502.17741v2), Section 8 (common covariates), Section 8.1 (Setting 2 at $\gamma = 0.9$, Figure 1 center), and Appendix F.1 (Table 1). The two independent unit-interval uniform covariates, four-term interaction polynomial coefficients $(-1.70, -6.94, -1.35, 2.28)$, standard normal noise, and sample sizes $`n_{\mathrm{L}} = 1000`$, $`n_{\mathrm{U}} = 9000`$ follow the read manuscript verbatim. Adaptations store missing responses as finite placeholder `0` (serialized as float `0.0`) in `Y_obs` paired with `R` and allocate proportionate sizes for non-source $n$.
 - **Population and sampling.** Units are $n = 10,000$ i.i.d. draws from the common population $`(X_1, X_2, Y)`$, with the first $`n_{\mathrm{L}} = 1000`$ rows deterministically assigned to the labeled cohort ($`R_i = 1`$) and the remaining $`n_{\mathrm{U}} = 9000`$ rows unlabeled ($`R_i = 0`$).
 
 ## DAG and identification
@@ -58,7 +60,7 @@ All $n = 10,000$ rows are i.i.d. draws from the identical joint population $`(X_
 
 ## Data-generating process and estimand
 
-- **Estimand.** The scalar target is the marginal population mean $`\theta^* = \mathbb{E}[Y] = -233/150 \approx -1.5533333333`$ in response units.
+- **Estimand.** Population outcome mean. $`\theta^* = \mathbb{E}[Y] = -233/150 \approx -1.5533333333`$ in response units.
 - **Truth check.** Using $`\mathbb{E}[X_1^a X_2^b] = \{(a+1)(b+1)\}^{-1}`$ for independent $\mathrm{Uniform}(0, 1)$ variables yields the exact rational sum $-1.70/4 - 6.94/6 - 1.35/6 + 2.28/9 = -233/150$. Independent verification in `verify.py` evaluates $`\int_0^1\int_0^1 g(x_1, x_2)\,dx_1\,dx_2`$ via nested quadrature (matching $-233/150$ to within $`10^{-12}`$), checks the zero-signal limit, checks generated labeled residual mean and variance against $`g(X_1, X_2)`$ (sensitive to swapping $-6.94$ and $`-1.35`$), and verifies $[0, 1)$ covariate support across both cohorts.
 
 ## Benchmark comparison
