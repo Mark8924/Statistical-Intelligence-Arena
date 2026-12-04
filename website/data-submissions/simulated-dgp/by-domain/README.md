@@ -9,7 +9,7 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Conditional Average Treatment Effect](cate.md) | 48 |
 | [Causal Mediation Analysis](mediation.md) | 41 |
 | [Instrumental Variables](iv.md) | 37 |
-| [Proximal Causal Inference](proximal.md) | 31 |
+| [Proximal Causal Inference](proximal.md) | 32 |
 | [Difference-in-Differences](did.md) | 11 |
 | [Synthetic Control](synthetic_control.md) | 0 |
 | [Nonparametric Regression](nonparametric_regression.md) | 10 |
