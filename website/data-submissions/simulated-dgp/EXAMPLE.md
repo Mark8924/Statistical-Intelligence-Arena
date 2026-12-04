@@ -75,7 +75,7 @@ The scenarios vary $c_1$ while holding the exposure design, outcome coefficients
 For a one-unit contrast on the standardized exposure scale, the joint natural indirect effect is
 
 $$
-\operatorname{NIE}(a+1,a)
+\mathrm{NIE}(a+1,a)
 =\mathbb{E}\{Y(a+1,M(a+1))-Y(a+1,M(a))\}
 =c_1\alpha_M^{\mathsf T}\widehat{\Gamma}_A .
 $$
