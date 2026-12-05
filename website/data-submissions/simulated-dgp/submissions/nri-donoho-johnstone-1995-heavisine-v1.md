@@ -50,7 +50,7 @@ m(t) = 4\sin(4\pi t) - \mathrm{sgn}(t - 0.3) - \mathrm{sgn}(0.72 - t), \qquad \m
 | --- | --- | --- |
 | $t_i, n$ | Fixed design points and table size | $t_i = (i - 1/2)/n$; public check $n = 128$; proposed benchmark $n = 1024$. |
 | $m$ | Benchmark signal | $4\sin(4\pi t) - \mathrm{sgn}(t - 0.3) - \mathrm{sgn}(0.72 - t)$, with $\mathrm{sgn}(0) = 1$. |
-| $\mathrm{sgn}$ | Sign function convention | $\mathrm{sgn}(u) = 1$ for $u \ge 0$ and $-1$ otherwise, so the signal is right-continuous at both jumps. |
+| $\mathrm{sgn}$ | Sign function convention | $\mathrm{sgn}(u) = 1$ for $u \ge 0$ and $-1$ otherwise, so the signal is right-continuous at $t = 0.3$ and left-continuous at $t = 0.72$, where the second sign term takes its value from the left. |
 | $\epsilon_i$ | Noise | Independent normal with variance $0.01$, that is standard deviation $0.1$; never exported. |
 | $Y_i$ | Observed outcome | $m(t_i) + \epsilon_i$; exported as `Y`. |
 | $t_0$ | Query point | $0.4$, which lies between the two jumps and away from both. |
