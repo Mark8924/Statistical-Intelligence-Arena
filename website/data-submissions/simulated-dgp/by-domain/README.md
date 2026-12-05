@@ -12,8 +12,8 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 | [Proximal Causal Inference](proximal.md) | 32 |
 | [Difference-in-Differences](did.md) | 11 |
 | [Synthetic Control](synthetic_control.md) | 0 |
-| [Nonparametric Regression](nonparametric_regression.md) | 17 |
-| [Quantile Inference](quantile.md) | 25 |
+| [Nonparametric Regression](nonparametric_regression.md) | 19 |
+| [Quantile Inference](quantile.md) | 29 |
 | [Semi-Supervised Inference](semi_supervised.md) | 35 |
 | [Missing Data](missing_data.md) | 28 |
 | [Needs classification](unclassified.md) | 5 |
