@@ -47,7 +47,7 @@ m(x) = 1.0 + 2.0x + 3.0x^{2}, \qquad Y = m(X) + \epsilon
 | $X$ | Observed covariate | Uniform(0,1); exported as `X`. |
 | $Y$ | Observed outcome | $m(X) + \epsilon$; exported as `Y`. |
 | $m$ | Regression function | $1.0 + 2.0x + 3.0x^2$, with $m'' = 6$ everywhere. |
-| $x_0$ | Query point | $0.02$, the twentieth part of the way into the support. |
+| $x_0$ | Query point | $0.02$, the fiftieth part of the way into the support. |
 | $\epsilon$ | Disturbance | Independent standard normal; never exported. |
 | $n, i$ | Table size and row index | Public check $n = 200$; proposed benchmark $n = 1000$. |
 
