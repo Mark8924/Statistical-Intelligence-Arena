@@ -60,7 +60,7 @@ m(X) = \sum_{j=1}^{8} f_j(X_j), \qquad \epsilon \sim \mathrm{Normal}(0,1), \quad
 | $\epsilon$ | Disturbance | Independent standard normal per row; never exported. |
 | $c$ | Threshold | $0.5$, a fixed constant supplied in `config.json`. |
 | $x_0$ | Query point | $(0.35, 0.6, 0.45, 0, 0, 0, 0, 0)$. |
-| $m(x_0)$ | Conditional mean at the profile | $1.8\sin(0.7\pi) + 1.2(0.36 - 1/3) + 0.9\cos(0.45\pi) = 1.4529\ldots$ computing to $1.6290$ in total. |
+| $m(x_0)$ | Conditional mean at the profile | $1.8\sin(0.7\pi) + 1.2(0.36 - 1/3) + 0.9\cos(0.45\pi) = 1.4562 + 0.0320 + 0.1408 = 1.6290$. |
 | $n, i$ | Table size and row index | Public check $n = 128$; proposed benchmark $n = 500$. |
 
 ## Data-generating process and estimand
