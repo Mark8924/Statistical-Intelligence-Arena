@@ -14,8 +14,8 @@
 
 ## DAG and identification
 
-- **Variables and causal structure.** `X1` to `X4` are observed covariates, mutually independent and standard normal; the slope on `X4` is exactly zero. `Y` is the observed outcome. The disturbance is the only latent term and does not interact with the covariates, which is what makes the conditional quantile functions parallel.
-- **DAG edges.** `X1 -> Y, X2 -> Y, X3 -> Y, X4 -> Y`
+- **Variables and causal structure.** `X1` to `X4` are observed covariates, mutually independent and standard normal; the slope on `X4` is exactly zero, so `X4` is drawn as an isolated node with no arrow into `Y`. `Y` is the observed outcome. The disturbance is the only latent term and does not interact with the covariates, which is what makes the conditional quantile functions parallel.
+- **DAG edges.** `X1 -> Y, X2 -> Y, X3 -> Y`
 - **Assumptions.** (i) i.i.d. rows; (ii) a linear conditional quantile function whose slopes do not vary with the level; (iii) a disturbance independent of the covariates with a strictly increasing CDF, so every conditional quantile is unique; (iv) a finite second moment, so least squares remains a meaningful comparator. No causal assumption applies.
 
 ```mermaid
@@ -23,12 +23,11 @@ flowchart LR
   X1["X1 (observed covariate)"]
   X2["X2 (observed covariate)"]
   X3["X3 (observed covariate)"]
-  X4["X4 (observed covariate)"]
+  X4["X4 (observed, zero slope)"]
   Y["Y (outcome)"]
   X1 --> Y
   X2 --> Y
   X3 --> Y
-  X4 --> Y
 ```
 
 ## Variables and data-generating process
@@ -38,7 +37,7 @@ flowchart LR
 
 ### Structural equations
 
-- **Structural parents.** `X1 -> Y, X2 -> Y, X3 -> Y, X4 -> Y`
+- **Structural parents.** `X1 -> Y, X2 -> Y, X3 -> Y`
 
 ```math
 X_j \overset{\mathrm{iid}}{\sim} \mathrm{Normal}(0,1), \quad j = 1, 2, 3, 4
