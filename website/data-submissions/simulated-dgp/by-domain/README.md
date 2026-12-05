@@ -5,18 +5,18 @@ Browse the proposal lists below. Edit the original proposal to update its listin
 
 | Domain | Proposals |
 | --- | ---: |
-| [Average Treatment Effect](ate.md) | 44 |
+| [Average Treatment Effect](ate.md) | 47 |
 | [Conditional Average Treatment Effect](cate.md) | 48 |
 | [Causal Mediation Analysis](mediation.md) | 41 |
 | [Instrumental Variables](iv.md) | 37 |
 | [Proximal Causal Inference](proximal.md) | 32 |
 | [Difference-in-Differences](did.md) | 11 |
 | [Synthetic Control](synthetic_control.md) | 0 |
-| [Nonparametric Regression](nonparametric_regression.md) | 11 |
-| [Quantile Inference](quantile.md) | 22 |
+| [Nonparametric Regression](nonparametric_regression.md) | 17 |
+| [Quantile Inference](quantile.md) | 25 |
 | [Semi-Supervised Inference](semi_supervised.md) | 35 |
 | [Missing Data](missing_data.md) | 28 |
-| [Needs classification](unclassified.md) | 4 |
+| [Needs classification](unclassified.md) | 5 |
 
 Missing or ambiguous domains appear under Needs classification. Missing keywords appear as Not specified; unresolved estimand names appear as Name pending.
 
