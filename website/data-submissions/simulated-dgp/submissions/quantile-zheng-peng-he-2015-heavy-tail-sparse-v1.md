@@ -14,43 +14,31 @@
 
 ## DAG and identification
 
-- **Variables and causal structure.** `X1` to `X15` are observed covariates; only `X1`, `X4` and `X9` have nonzero slopes. `Y` is the observed outcome. No latent variable other than the disturbance, which is not exported.
-- **DAG edges.** `X1 -> Y, X2 -> Y, X3 -> Y, X4 -> Y, X5 -> Y, X6 -> Y, X7 -> Y, X8 -> Y, X9 -> Y, X10 -> Y, X11 -> Y, X12 -> Y, X13 -> Y, X14 -> Y, X15 -> Y`
+- **Variables and causal structure.** `X1` to `X15` are observed covariates; only `X1`, `X4` and `X9` have nonzero slopes, so only those three are drawn as parents of `Y` and the twelve zero-slope covariates appear as isolated nodes. `Y` is the observed outcome. No latent variable other than the disturbance, which is not exported.
+- **DAG edges.** `X1 -> Y, X4 -> Y, X9 -> Y`
 - **Assumptions.** (i) i.i.d. rows; (ii) a sparse linear conditional quantile at the registered level; (iii) a continuous t3 disturbance with unit scale, so the conditional quantile exists and is unique even though the variance is finite only because of the scale convention; (iv) independent covariates, so no collinearity. No causal assumption applies.
 
 ```mermaid
 flowchart LR
   X1["X1 (observed covariate)"]
-  X2["X2 (observed covariate)"]
-  X3["X3 (observed covariate)"]
   X4["X4 (observed covariate)"]
-  X5["X5 (observed covariate)"]
-  X6["X6 (observed covariate)"]
-  X7["X7 (observed covariate)"]
-  X8["X8 (observed covariate)"]
   X9["X9 (observed covariate)"]
-  X10["X10 (observed covariate)"]
-  X11["X11 (observed covariate)"]
-  X12["X12 (observed covariate)"]
-  X13["X13 (observed covariate)"]
-  X14["X14 (observed covariate)"]
-  X15["X15 (observed covariate)"]
+  X2["X2 (inert covariate)"]
+  X3["X3 (inert covariate)"]
+  X5["X5 (inert covariate)"]
+  X6["X6 (inert covariate)"]
+  X7["X7 (inert covariate)"]
+  X8["X8 (inert covariate)"]
+  X10["X10 (inert covariate)"]
+  X11["X11 (inert covariate)"]
+  X12["X12 (inert covariate)"]
+  X13["X13 (inert covariate)"]
+  X14["X14 (inert covariate)"]
+  X15["X15 (inert covariate)"]
   Y["Y (outcome)"]
   X1 --> Y
-  X2 --> Y
-  X3 --> Y
   X4 --> Y
-  X5 --> Y
-  X6 --> Y
-  X7 --> Y
-  X8 --> Y
   X9 --> Y
-  X10 --> Y
-  X11 --> Y
-  X12 --> Y
-  X13 --> Y
-  X14 --> Y
-  X15 --> Y
 ```
 
 ## Variables and data-generating process
@@ -60,7 +48,7 @@ flowchart LR
 
 ### Structural equations
 
-- **Structural parents.** `X1 -> Y, X2 -> Y, X3 -> Y, X4 -> Y, X5 -> Y, X6 -> Y, X7 -> Y, X8 -> Y, X9 -> Y, X10 -> Y, X11 -> Y, X12 -> Y, X13 -> Y, X14 -> Y, X15 -> Y`
+- **Structural parents.** `X1 -> Y, X4 -> Y, X9 -> Y`
 
 ```math
 X_j \overset{\mathrm{iid}}{\sim} \mathrm{Normal}(0,1), \quad j = 1, \ldots, 15
